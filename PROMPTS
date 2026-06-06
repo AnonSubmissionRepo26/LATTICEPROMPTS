@@ -1,0 +1,48 @@
+_COGNITIVE_SECTIONS: dict[CognitiveMode, str] = {
+    CognitiveMode.BACKWARD_CHAINING: (
+        "## BACKWARD CHAINING\n\n"
+        "Reason backward from the target outcome to observable signals.\n\n"
+        "For each rule you propose:\n"
+        "- State the causal hypothesis explicitly\n"
+        "- Explain why this signal would exist *before* the outcome\n"
+        "- Map the hypothesis to a measurable quantity in the data\n\n"
+        "If a hypothesis cannot be mapped to an observable feature, "
+        "abandon it."
+    ),
+    CognitiveMode.SUBGOAL_DECOMPOSITION: (
+        "## SUBGOAL DECOMPOSITION\n\n"
+        "Organise your feature exploration into NO MORE THAN 4 high-level "
+        "subgoals, such as:\n"
+        "- Capability formation\n"
+        "- Team coordination and complementarity\n"
+        "- Market structure and constraints\n"
+        "- Early execution dynamics\n\n"
+        "For each subgoal:\n"
+        "- List candidate mechanisms\n"
+        "- Maintain the hierarchy: system behaviour -> mechanism -> "
+        "lambda rule\n\n"
+        "If a subgoal collapses into a proxy, fails observability, or has "
+        "ambiguous causal direction, explicitly ABANDON or REVISE it and "
+        "explain why."
+    ),
+    CognitiveMode.VERIFICATION: (
+        "## VERIFICATION\n\n"
+        "For each rule you propose, verify:\n"
+        "- It captures a signal observable before the outcome\n"
+        "- It encodes a plausible causal mechanism\n"
+        "- It is not a prestige-based, descriptive, or post-outcome proxy\n\n"
+        "For each rule, list:\n"
+        "- Potential bias sources\n"
+        "- Uncertainty or ambiguity\n\n"
+        "If verification fails, reject the rule and propose a replacement."
+    ),
+    CognitiveMode.BACKTRACKING: (
+        "## BACKTRACKING\n\n"
+        "Explicitly record every abandoned reasoning path.\n\n"
+        "For each abandoned path, record:\n"
+        "- Why it initially seemed promising\n"
+        "- Which constraint caused rejection (proxy risk, leakage, "
+        "observability failure, causal ambiguity)\n\n"
+        "Use these abandoned paths to avoid similar dead ends in "
+        "subsequent rules."
+    ),
